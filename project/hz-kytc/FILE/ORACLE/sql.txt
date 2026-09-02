@@ -1,0 +1,86 @@
+mkdir -p /u01/backup
+chown oracle:oinstall /u01/backup
+chmod 777 /u01/backup
+
+CREATE DIRECTORY export_dir AS '/u01/backup';
+
+expdp mycim_hz/mycim_hz@10.41.110.10/mesdb directory=export_dir dumpfile=20250911PROD.dmp logfile=export_expdp.log
+
+DROP USER mycim_hz CASCADE;
+DROP USER sofa_registry CASCADE;
+
+DROP TABLESPACE PAR_IDX01 INCLUDING CONTENTS AND DATAFILES;
+DROP TABLESPACE PAR_IDX02 INCLUDING CONTENTS AND DATAFILES;
+DROP TABLESPACE PAR_IDX03 INCLUDING CONTENTS AND DATAFILES;
+DROP TABLESPACE PAR_TBS01 INCLUDING CONTENTS AND DATAFILES;
+DROP TABLESPACE PAR_TBS02 INCLUDING CONTENTS AND DATAFILES;
+DROP TABLESPACE PAR_TBS03 INCLUDING CONTENTS AND DATAFILES;
+DROP TABLESPACE TS_MYCIM INCLUDING CONTENTS AND DATAFILES;
+DROP TABLESPACE TS_MYCIM_DAT INCLUDING CONTENTS AND DATAFILES;
+DROP TABLESPACE TS_MYCIM_HIST INCLUDING CONTENTS AND DATAFILES;
+DROP TABLESPACE TS_MYCIM_HIST_IDX INCLUDING CONTENTS AND DATAFILES;
+DROP TABLESPACE TS_MYCIM_IDX INCLUDING CONTENTS AND DATAFILES;
+DROP TABLESPACE TS_MYCIM_UNIT INCLUDING CONTENTS AND DATAFILES;
+DROP TABLESPACE TS_MYCIM_UNIT_IDX INCLUDING CONTENTS AND DATAFILES;
+DROP TABLESPACE TS_MYCIM_WORKFLOW INCLUDING CONTENTS AND DATAFILES;
+DROP TABLESPACE TS_MYCIM_WORKFLOW_IDX INCLUDING CONTENTS AND DATAFILES;
+DROP TABLESPACE TS_REGISTRY_DAT INCLUDING CONTENTS AND DATAFILES;
+DROP TABLESPACE TS_REGISTRY_IDX INCLUDING CONTENTS AND DATAFILES;
+DROP TABLESPACE TS_SPC INCLUDING CONTENTS AND DATAFILES;
+DROP TABLESPACE TS_SPC_XXL INCLUDING CONTENTS AND DATAFILES;
+DROP TABLESPACE TS_TERRA_DATA INCLUDING CONTENTS AND DATAFILES;
+DROP TABLESPACE TS_TERRA_USER INCLUDING CONTENTS AND DATAFILES;
+
+create tablespace PAR_IDX01 datafile '/u01/app/oracle/oradata/ORCL/PAR_IDX01.dbf' size 50m autoextend on next 50m maxsize unlimited;
+create tablespace PAR_IDX02 datafile '/u01/app/oracle/oradata/ORCL/PAR_IDX02.dbf' size 50m autoextend on next 50m maxsize unlimited;
+create tablespace PAR_IDX03 datafile '/u01/app/oracle/oradata/ORCL/PAR_IDX03.dbf' size 50m autoextend on next 50m maxsize unlimited;
+create tablespace PAR_TBS01 datafile '/u01/app/oracle/oradata/ORCL/PAR_TBS01.dbf' size 50m autoextend on next 50m maxsize unlimited;
+create tablespace PAR_TBS02 datafile '/u01/app/oracle/oradata/ORCL/PAR_TBS02.dbf' size 50m autoextend on next 50m maxsize unlimited;
+create tablespace PAR_TBS03 datafile '/u01/app/oracle/oradata/ORCL/PAR_TBS03.dbf' size 50m autoextend on next 50m maxsize unlimited;
+create tablespace TS_MYCIM datafile '/u01/app/oracle/oradata/ORCL/TS_MYCIM.dbf' size 50m autoextend on next 50m maxsize unlimited;
+create tablespace TS_MYCIM_DAT datafile '/u01/app/oracle/oradata/ORCL/TS_MYCIM_DAT.dbf' size 50m autoextend on next 50m maxsize unlimited;
+create tablespace TS_MYCIM_HIST datafile '/u01/app/oracle/oradata/ORCL/TS_MYCIM_HIST.dbf' size 50m autoextend on next 50m maxsize unlimited;
+create tablespace TS_MYCIM_HIST_IDX datafile '/u01/app/oracle/oradata/ORCL/TS_MYCIM_HIST_IDX.dbf' size 50m autoextend on next 50m maxsize unlimited;
+create tablespace TS_MYCIM_IDX datafile '/u01/app/oracle/oradata/ORCL/TS_MYCIM_IDX.dbf' size 50m autoextend on next 50m maxsize unlimited;
+create tablespace TS_MYCIM_UNIT datafile '/u01/app/oracle/oradata/ORCL/TS_MYCIM_UNIT.dbf' size 50m autoextend on next 50m maxsize unlimited;
+create tablespace TS_MYCIM_UNIT_IDX datafile '/u01/app/oracle/oradata/ORCL/TS_MYCIM_UNIT_IDX.dbf' size 50m autoextend on next 50m maxsize unlimited;
+create tablespace TS_MYCIM_WORKFLOW datafile '/u01/app/oracle/oradata/ORCL/TS_MYCIM_WORKFLOW.dbf' size 50m autoextend on next 50m maxsize unlimited;
+create tablespace TS_MYCIM_WORKFLOW_IDX datafile '/u01/app/oracle/oradata/ORCL/TS_MYCIM_WORKFLOW_IDX.dbf' size 50m autoextend on next 50m maxsize unlimited;
+create tablespace TS_REGISTRY_DAT datafile '/u01/app/oracle/oradata/ORCL/TS_REGISTRY_DAT.dbf' size 50m autoextend on next 50m maxsize unlimited;
+create tablespace TS_REGISTRY_IDX datafile '/u01/app/oracle/oradata/ORCL/TS_REGISTRY_IDX.dbf' size 50m autoextend on next 50m maxsize unlimited;
+create tablespace TS_SPC datafile '/u01/app/oracle/oradata/ORCL/TS_SPC.dbf' size 50m autoextend on next 50m maxsize unlimited;
+create tablespace TS_SPC_XXL datafile '/u01/app/oracle/oradata/ORCL/TS_SPC_XXL.dbf' size 50m autoextend on next 50m maxsize unlimited;
+create tablespace TS_TERRA_DATA datafile '/u01/app/oracle/oradata/ORCL/TS_TERRA_DATA.dbf' size 50m autoextend on next 50m maxsize unlimited;
+create tablespace TS_TERRA_USER datafile '/u01/app/oracle/oradata/ORCL/TS_TERRA_USER.dbf' size 50m autoextend on next 50m maxsize unlimited;
+create tablespace TBS_MYCIM datafile '/u01/app/oracle/oradata/ORCL/TBS_MYCIM.dbf' size 50m autoextend on next 50m maxsize unlimited;
+create tablespace TS_EAP_EDC datafile '/u01/app/oracle/oradata/ORCL/TS_EAP_EDC.dbf' size 50m autoextend on next 50m maxsize unlimited;
+
+create user mycim_hz
+identified by mycim_hz
+default tablespace USERS
+temporary tablespace TEMP
+profile DEFAULT;
+-- Grant/Revoke role privileges
+grant connect to mycim_hz;
+grant dba to mycim_hz;
+-- Grant/Revoke system privileges
+grant unlimited tablespace to mycim_hz;
+
+impdp mycim_hz/mycim_hz@orcl directory=DUMP_DIR remap_schema=mycim_hz:mycim_hz  dumpfile=20251208PROD.dmp logfile=20251208PROD.log
+
+create user sofa_registry_htx
+identified by sofa_registry_htx
+default tablespace USERS
+temporary tablespace TEMP
+profile DEFAULT;
+-- Grant/Revoke role privileges
+grant connect to sofa_registry_htx;
+grant dba to sofa_registry_htx;
+-- Grant/Revoke system privileges
+grant unlimited tablespace to sofa_registry_htx;
+
+imp sofa_registry/sofa_registry@orcl directory=DUMP_DIR file=SOFA.DMP fromuser=sofa_registry touser=SOFA.log
+impdp sofa_registry/sofa_registry@orcl directory=DUMP_DIR remap_schema=sofa_registry:sofa_registry  dumpfile=SOFA.DMP logfile=SOFA.log
+
+
+

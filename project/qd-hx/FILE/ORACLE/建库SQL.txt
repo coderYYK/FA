@@ -1,0 +1,156 @@
+--测试库导入
+DROP USER ty_test CASCADE;
+DROP USER sofa_registry_hx CASCADE;
+
+create tablespace TBS_MYCIM datafile '/u01/app/oracle/oradata/ORCL/TBS_MYCIM.dbf' size 50m autoextend on next 50m maxsize unlimited;
+create tablespace TS_EAP_EDC datafile '/u01/app/oracle/oradata/ORCL/TS_EAP_EDC.dbf' size 50m autoextend on next 50m maxsize unlimited;
+
+
+create user ty_test
+identified by ty_test
+default tablespace USERS
+temporary tablespace TEMP
+profile DEFAULT;
+-- Grant/Revoke role privileges
+grant connect to ty_test;
+grant dba to ty_test;
+-- Grant/Revoke system privileges
+grant unlimited tablespace to ty_test;
+
+impdp ty_test/ty_test@orcl directory=DUMP_DIR remap_schema=ty_test:ty_test dumpfile=HX20260128.DMP logfile=HX20260128.log
+imp ty_test/ty_test@orcl file=/home/oracle/DUMP/ty_test0618.dmp fromuser=ty_test touser=ty_test log=/home/oracle/DUMP/ty_test0618.log ignore=y
+
+create user sofa_registry_hx
+identified by sofa_registry_hx
+default tablespace USERS
+temporary tablespace TEMP
+profile DEFAULT;
+-- Grant/Revoke role privileges
+grant connect to sofa_registry_hx;
+grant dba to sofa_registry_hx;
+-- Grant/Revoke system privileges
+grant unlimited tablespace to sofa_registry_hx;
+
+-- Create table
+create table METADATA
+(
+  provider_rrn   NUMBER(15),
+  metadata_key   VARCHAR2(30),
+  metadata_value VARCHAR2(200)
+)
+tablespace TS_MYCIM_DAT
+  pctfree 10
+  initrans 1
+  maxtrans 255
+  storage
+  (
+    initial 128K
+    next 1M
+    minextents 1
+    maxextents unlimited
+  );
+-- Create/Recreate indexes 
+create index I_METADATA_PROVIDER on METADATA (PROVIDER_RRN)
+  tablespace TS_MYCIM_DAT
+  pctfree 10
+  initrans 2
+  maxtrans 255
+  storage
+  (
+    initial 128K
+    next 1M
+    minextents 1
+    maxextents unlimited
+  );
+-- Create table
+create table PROVIDER
+(
+  service_rrn   NUMBER(15) not null,
+  provider_ip   VARCHAR2(50) not null,
+  provider_port NUMBER(15) not null,
+  is_available  NUMBER(1) not null,
+  lock_version  NUMBER(15) not null,
+  create_user   VARCHAR2(50),
+  create_time   TIMESTAMP(6),
+  update_user   VARCHAR2(50),
+  update_time   TIMESTAMP(6),
+  provider_rrn  NUMBER(15) not null
+)
+tablespace TS_MYCIM_DAT
+  pctfree 10
+  initrans 1
+  maxtrans 255
+  storage
+  (
+    initial 64K
+    next 1M
+    minextents 1
+    maxextents unlimited
+  );
+-- Create/Recreate indexes 
+create index I_PROVIDER_SERVICE on PROVIDER (SERVICE_RRN)
+  tablespace TS_MYCIM_DAT
+  pctfree 10
+  initrans 2
+  maxtrans 255
+  storage
+  (
+    initial 64K
+    next 1M
+    minextents 1
+    maxextents unlimited
+  );
+-- Create table
+create table SERVICE
+(
+  service_rrn  NUMBER(15) not null,
+  service_name VARCHAR2(100)
+)
+tablespace TS_MYCIM_DAT
+  pctfree 10
+  initrans 1
+  maxtrans 255
+  storage
+  (
+    initial 64K
+    next 1M
+    minextents 1
+    maxextents unlimited
+  );
+-- Create/Recreate indexes 
+create index I_SERVICE_NAME on SERVICE (SERVICE_NAME)
+  tablespace TS_MYCIM_DAT
+  pctfree 10
+  initrans 2
+  maxtrans 255
+  storage
+  (
+    initial 64K
+    next 1M
+    minextents 1
+    maxextents unlimited
+  );
+-- Create/Recreate primary, unique and foreign key constraints 
+alter table SERVICE
+  add constraint SERVICE_PK primary key (SERVICE_RRN)
+  using index 
+  tablespace TS_MYCIM_DAT
+  pctfree 10
+  initrans 2
+  maxtrans 255
+  storage
+  (
+    initial 64K
+    next 1M
+    minextents 1
+    maxextents unlimited
+  );
+create sequence OBJECT_SEQ
+minvalue 1
+maxvalue 999999999999999999999999999
+start with 1
+increment by 1
+cache 10;
+
+
+

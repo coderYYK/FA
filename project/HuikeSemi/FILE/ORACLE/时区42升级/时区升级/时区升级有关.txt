@@ -1,0 +1,14 @@
+
+
+1.复制
+时区升级\p35220732_190000_MSWIN-x86-64\35220732\files\oracore\zoneinfo
+文件夹下的
+timezlrg_42.dat
+timezone_42.dat
+到D:\soft\oracle19c\WINDOWS.X64_193000_db_home\oracore\zoneinfo
+下
+
+2.以sqlplus / as sysdba
+
+@?/rdbms/admin/utltz_upg_check.sql
+@?/rdbms/admin/utltz_upg_apply.sql

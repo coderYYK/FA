@@ -1,0 +1,11 @@
+alter table AUTO_MONITOR_ITEM add(MONITOR_JOB_RECYCLE_MAX NUMBER(5));
+comment on column AUTO_MONITOR_ITEM.monitor_job_recycle_max
+  is '本Job最大Recycle次数';
+  
+alter table UNIT_EXT add(MONITOR_JOB_USE_MAX NUMBER(5));
+comment on column UNIT_EXT.monitor_job_use_max
+  is 'monitor本job最大使用次数';
+
+  alter table UNIT_EXT_H add(MONITOR_JOB_USE_MAX NUMBER(5));
+comment on column UNIT_EXT_H.monitor_job_use_max
+  is 'monitor本job最大使用次数';

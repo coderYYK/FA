@@ -1,0 +1,5 @@
+-- Add/modify columns 
+alter table LOT_EXT add create_npw_current_qty number;
+-- Add comments to the columns 
+comment on column LOT_EXT.create_npw_current_qty
+  is '创建NPW当前数量';
