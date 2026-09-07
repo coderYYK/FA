@@ -4,6 +4,29 @@ DROP USER sofa_registry_hx CASCADE;
 
 create tablespace TBS_MYCIM datafile '/u01/app/oracle/oradata/ORCL/TBS_MYCIM.dbf' size 50m autoextend on next 50m maxsize unlimited;
 create tablespace TS_EAP_EDC datafile '/u01/app/oracle/oradata/ORCL/TS_EAP_EDC.dbf' size 50m autoextend on next 50m maxsize unlimited;
+create tablespace PAR_IDX01 datafile '/u01/app/oracle/oradata/ORCL/PAR_IDX01.dbf' size 50m autoextend on next 50m maxsize unlimited;
+create tablespace PAR_IDX02 datafile '/u01/app/oracle/oradata/ORCL/PAR_IDX02.dbf' size 50m autoextend on next 50m maxsize unlimited;
+create tablespace PAR_IDX03 datafile '/u01/app/oracle/oradata/ORCL/PAR_IDX03.dbf' size 50m autoextend on next 50m maxsize unlimited;
+create tablespace PAR_TBS01 datafile '/u01/app/oracle/oradata/ORCL/PAR_TBS01.dbf' size 50m autoextend on next 50m maxsize unlimited;
+create tablespace PAR_TBS02 datafile '/u01/app/oracle/oradata/ORCL/PAR_TBS02.dbf' size 50m autoextend on next 50m maxsize unlimited;
+create tablespace PAR_TBS03 datafile '/u01/app/oracle/oradata/ORCL/PAR_TBS03.dbf' size 50m autoextend on next 50m maxsize unlimited;
+create tablespace TS_MYCIM datafile '/u01/app/oracle/oradata/ORCL/TS_MYCIM.dbf' size 50m autoextend on next 50m maxsize unlimited;
+create tablespace TS_MYCIM_DAT datafile '/u01/app/oracle/oradata/ORCL/TS_MYCIM_DAT.dbf' size 50m autoextend on next 50m maxsize unlimited;
+create tablespace TS_MYCIM_HIST datafile '/u01/app/oracle/oradata/ORCL/TS_MYCIM_HIST.dbf' size 50m autoextend on next 50m maxsize unlimited;
+create tablespace TS_MYCIM_HIST_IDX datafile '/u01/app/oracle/oradata/ORCL/TS_MYCIM_HIST_IDX.dbf' size 50m autoextend on next 50m maxsize unlimited;
+create tablespace TS_MYCIM_IDX datafile '/u01/app/oracle/oradata/ORCL/TS_MYCIM_IDX.dbf' size 50m autoextend on next 50m maxsize unlimited;
+create tablespace TS_MYCIM_UNIT datafile '/u01/app/oracle/oradata/ORCL/TS_MYCIM_UNIT.dbf' size 50m autoextend on next 50m maxsize unlimited;
+create tablespace TS_MYCIM_UNIT_IDX datafile '/u01/app/oracle/oradata/ORCL/TS_MYCIM_UNIT_IDX.dbf' size 50m autoextend on next 50m maxsize unlimited;
+create tablespace TS_MYCIM_WORKFLOW datafile '/u01/app/oracle/oradata/ORCL/TS_MYCIM_WORKFLOW.dbf' size 50m autoextend on next 50m maxsize unlimited;
+create tablespace TS_MYCIM_WORKFLOW_IDX datafile '/u01/app/oracle/oradata/ORCL/TS_MYCIM_WORKFLOW_IDX.dbf' size 50m autoextend on next 50m maxsize unlimited;
+create tablespace TS_REGISTRY_DAT datafile '/u01/app/oracle/oradata/ORCL/TS_REGISTRY_DAT.dbf' size 50m autoextend on next 50m maxsize unlimited;
+create tablespace TS_REGISTRY_IDX datafile '/u01/app/oracle/oradata/ORCL/TS_REGISTRY_IDX.dbf' size 50m autoextend on next 50m maxsize unlimited;
+create tablespace TS_SPC datafile '/u01/app/oracle/oradata/ORCL/TS_SPC.dbf' size 50m autoextend on next 50m maxsize unlimited;
+create tablespace TS_SPC_XXL datafile '/u01/app/oracle/oradata/ORCL/TS_SPC_XXL.dbf' size 50m autoextend on next 50m maxsize unlimited;
+create tablespace TS_TERRA_DATA datafile '/u01/app/oracle/oradata/ORCL/TS_TERRA_DATA.dbf' size 50m autoextend on next 50m maxsize unlimited;
+create tablespace TS_TERRA_USER datafile '/u01/app/oracle/oradata/ORCL/TS_TERRA_USER.dbf' size 50m autoextend on next 50m maxsize unlimited;
+create tablespace TBS_MYCIM datafile '/u01/app/oracle/oradata/ORCL/TBS_MYCIM.dbf' size 50m autoextend on next 50m maxsize unlimited;
+create tablespace TS_EAP_EDC datafile '/u01/app/oracle/oradata/ORCL/TS_EAP_EDC.dbf' size 50m autoextend on next 50m maxsize unlimited;
 
 
 create user ty_test
@@ -38,7 +61,7 @@ create table METADATA
   metadata_key   VARCHAR2(30),
   metadata_value VARCHAR2(200)
 )
-tablespace TBS_TY_TEST
+tablespace TBS_MES_TEST
   pctfree 10
   initrans 1
   maxtrans 255
@@ -51,7 +74,7 @@ tablespace TBS_TY_TEST
   );
 -- Create/Recreate indexes 
 create index I_METADATA_PROVIDER on METADATA (PROVIDER_RRN)
-  tablespace TBS_TY_TEST
+  tablespace TBS_MES_TEST
   pctfree 10
   initrans 2
   maxtrans 255
@@ -76,7 +99,7 @@ create table PROVIDER
   update_time   TIMESTAMP(6),
   provider_rrn  NUMBER(15) not null
 )
-tablespace TBS_TY_TEST
+tablespace TBS_MES_TEST
   pctfree 10
   initrans 1
   maxtrans 255
@@ -89,7 +112,7 @@ tablespace TBS_TY_TEST
   );
 -- Create/Recreate indexes 
 create index I_PROVIDER_SERVICE on PROVIDER (SERVICE_RRN)
-  tablespace TBS_TY_TEST
+  tablespace TBS_MES_TEST
   pctfree 10
   initrans 2
   maxtrans 255
@@ -106,7 +129,7 @@ create table SERVICE
   service_rrn  NUMBER(15) not null,
   service_name VARCHAR2(100)
 )
-tablespace TBS_TY_TEST
+tablespace TBS_MES_TEST
   pctfree 10
   initrans 1
   maxtrans 255
@@ -119,7 +142,7 @@ tablespace TBS_TY_TEST
   );
 -- Create/Recreate indexes 
 create index I_SERVICE_NAME on SERVICE (SERVICE_NAME)
-  tablespace TBS_TY_TEST
+  tablespace TBS_MES_TEST
   pctfree 10
   initrans 2
   maxtrans 255
@@ -134,7 +157,7 @@ create index I_SERVICE_NAME on SERVICE (SERVICE_NAME)
 alter table SERVICE
   add constraint SERVICE_PK primary key (SERVICE_RRN)
   using index 
-  tablespace TBS_TY_TEST
+  tablespace TBS_MES_TEST
   pctfree 10
   initrans 2
   maxtrans 255

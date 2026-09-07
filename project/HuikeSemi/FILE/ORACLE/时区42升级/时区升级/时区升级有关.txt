@@ -12,3 +12,6 @@ timezone_42.dat
 
 @?/rdbms/admin/utltz_upg_check.sql
 @?/rdbms/admin/utltz_upg_apply.sql
+
+@$ORACLE_HOME/rdbms/admin/utltz_upg_check.sql
+@$ORACLE_HOME/rdbms/admin/utltz_upg_apply.sql
