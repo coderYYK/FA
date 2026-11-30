@@ -6,19 +6,19 @@
 
 MES-SVN 地址: http://svn.fa-software.com/svn/mycim2-semi/branches/QDLigent/module  yongkai.yin/yongkai123
 
-HiChat3.0下载地址: https://hichat.hisense.com/  yinyongkai.ex/BD^gx985
+HiChat3.0下载地址: https://hichat.hisense.com/  yinyongkai.ex/BD^gx980
 
-堡垒机地址: https://itguard.hisense.com/shterm/#/business/resourceaccess  yinyongkai.ex/BD^gx985 zhengzhuang1.ex/shangyang1#  jiangzhou.ex/EY%dc838
+堡垒机地址: https://itguard.hisense.com/shterm/#/business/resourceaccess  yinyongkai.ex/BD^gx980 zhengzhuang1.ex/shangyang1#  jiangzhou.ex/EY%dc838
 
 SSO测试：zhutengbing/RT%ew8251 yinyongkai.ex/GR)qy224
 
-虚拟桌面_WX: zhengzhuang1.ex/shangyang123#     yinyongkai.ex/shangyang123#  jiangzhou.ex/Jzh0312#2
+虚拟桌面_WX: zhengzhuang1.ex/shangyang123#     yinyongkai.ex/shangyang123#  jiangzhou.ex/Jzh0312#1
 
 生产数据库: 
 
 旧 ：172.16.101.19:1521/cimdb  mes_prod/Ud(3$n)1Gd7   sofa_registry/Ud7!3bYtcs sofa_registry_hx/Sp9)4G2f6r
 
-新 : 172.16.101.115:1521/cimmesdb  mes_prod/Ud(3$n)1Gd7  sofa_registry/Ud7!3bYtcs  sofa_registry_hx/Sp9)4G2f6r  SPC/4v7FvAJcEt SPC_XXL/4v7FvAJcEt
+新: 172.16.101.115:1521/cimmesdb  mes_prod/Ud(3$n)1Gd7  sofa_registry/Ud7!3bYtcs  sofa_registry_hx/Sp9)4G2f6r  SPC/4v7FvAJcEt SPC_XXL/4v7FvAJcEt
 
 MES-TEST 地址:
 
@@ -28,7 +28,7 @@ MES-TEST 地址:
 
 ​    sso登录：http://10.19.197.62:8080/mycim2/hxLogin.do
 
-PDA-TEST地址:
+PDA-TEST 地址:
 
 ​	 https://10.19.197.62/mycim2/login.html
 
@@ -50,7 +50,7 @@ MES-PROD 地址:
 
 ​    用户名/密码: ADMIN/LZmes666
 
-PDA-PROD地址: 
+PDA-PROD 地址: 
 
 ​	F5:  https://172.16.101.40/mycim2/login.html
 

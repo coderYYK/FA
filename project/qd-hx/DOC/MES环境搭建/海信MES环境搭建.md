@@ -256,7 +256,7 @@ crontab -e
 ```
 
 ```shell
-* * * * * sleep 30;/mes/application/monitor-server.sh
+* * * * * sleep 20;/mes/application/monitor-server.sh
 * * * * * sleep 30;/mes/application/monitor-webapp.sh
 * * * * * sleep 30;/mes/application/monitor-schedule.sh
 * * * * * sleep 30;/mes/application/monitor-fmb.sh
