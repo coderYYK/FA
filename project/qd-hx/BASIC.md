@@ -12,7 +12,7 @@ HiChat3.0下载地址: https://hichat.hisense.com/  yinyongkai.ex/BD^gx980
 
 SSO测试：zhutengbing/RT%ew8251 yinyongkai.ex/GR)qy224
 
-虚拟桌面_WX: zhengzhuang1.ex/shangyang123#     yinyongkai.ex/shangyang123#  jiangzhou.ex/Jzh0312#1
+虚拟桌面_WX: zhengzhuang1.ex/shangyang123#     yinyongkai.ex/shangyang1234#  jiangzhou.ex/Jzh0312#1
 
 生产数据库: 
 
