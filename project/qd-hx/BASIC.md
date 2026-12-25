@@ -8,7 +8,7 @@ MES-SVN 地址: http://svn.fa-software.com/svn/mycim2-semi/branches/QDLigent/mod
 
 HiChat3.0下载地址: https://hichat.hisense.com/  yinyongkai.ex/BD^gx980
 
-堡垒机地址: https://itguard.hisense.com/shterm/#/business/resourceaccess  yinyongkai.ex/BD^gx980 zhengzhuang1.ex/shangyang1#  jiangzhou.ex/EY%dc838
+堡垒机地址: https://itguard.hisense.com/shterm/#/business/resourceaccess  yinyongkai.ex/BD^gx980 zhengzhuang1.ex/shangyang2#  jiangzhou.ex/EY%dc838
 
 SSO测试：zhutengbing/RT%ew8251 yinyongkai.ex/GR)qy224
 
